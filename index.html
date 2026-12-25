@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sorry marissa kiyowo ^.^</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden; /* Elak skrin scroll bila butang Yes membesar tutup skrin */
+    font-family: Arial, sans-serif;
+  }
+
+  .center-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .center-screen p {
+    max-width: 500px;
+    margin-top: 15px;
+    line-height: 1.6;
+  }
+
+  .button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* Jarak antara butang Yes dan No */
+    margin-top: 20px;
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease; /* Animasi membesar nampak lebih smooth */
+  }
+
+  #yesBtn {
+    background-color: #28a745;
+    color: white;
+    z-index: 10; /* Pastikan Yes sentiasa berada di lapisan atas bila membesar */
+  }
+
+  #noBtn {
+    background-color: #dc3545;
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+  <div class="center-screen">
+    <img src="cat.jpg" alt="comel la kucing ni macam marissa" width="300">
+    
+    <p>
+        <b>
+            Hai Marissa, Danish nak minta maaf sebab reply lambat tadi. Terbangun lambat, bukan sengaja tak nak balas mesej Rissa tau.
+            Danish nak minta maaf juga sebab reaction Danish tadi nampak macam terpaksa je bila puji Rissa cantik. Sebenarnya memang Nish rasa Rissa cantik dan lawa sangat, cuma Nish je yang asyik malu tak bertempat. Ish, teruk betul Nish ni. Comel tu memang tak payah cakaplah, confirm! ^.^
+            Sorry sangat-sangat sebab buat Rissa tunggu lama dan badmood dengan reaction Nish tadi. Sowwyy Marissa, Rissa maafkan Nish tak?
+        </b>
+    </p>
+
+    <div class="button-group">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <audio id="yaySFX">
+    <source src="yay.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const yaySFX = document.getElementById('yaySFX')
+
+    // Tetapan saiz awal butang Yes
+    let fontSize = 18;
+    let paddingVertical = 12;
+    let paddingHorizontal = 25;
+
+    // Bila tekan butang No
+    noBtn.addEventListener('click', function() {
+      // Gandakan saiz tulisan dan ruang dalam (padding) butang Yes
+      fontSize *= 1.4; 
+      paddingVertical *= 1.4;
+      paddingHorizontal *= 1.4;
+
+      yesBtn.style.fontSize = fontSize + 'px';
+      yesBtn.style.padding = `${paddingVertical}px ${paddingHorizontal}px`;
+    });
+
+    // Bila tekan butang Yes
+    yesBtn.addEventListener('click', function() {
+
+    yaySFX.currentTime = 0;
+
+    yaySFX.play().then(() => {
+
+        yaySFX.onended = function() {
+            window.location.href = 'yes.html';
+        };
+
+    }).catch(error => {
+        console.log("Audio error:", error);
+        window.location.href = 'yes.html';
+    });
+
+});
+    
+  </script>
+
+</body>
+</html>
